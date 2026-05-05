@@ -20,4 +20,14 @@ public class UserTest {
         assertEquals("test@test.com", user.getEmail());
         assertEquals("1234", user.getPassword());
     }
+    @Test
+    void testUserDetailsMethodsThrowUnsupportedOperationException() {
+        User user = new User();
+
+        assertThrows(UnsupportedOperationException.class, () -> user.getAuthorities());
+        assertThrows(UnsupportedOperationException.class, () -> user.isAccountNonExpired());
+        assertThrows(UnsupportedOperationException.class, () -> user.isAccountNonLocked());
+        assertThrows(UnsupportedOperationException.class, () -> user.isCredentialsNonExpired());
+        assertThrows(UnsupportedOperationException.class, () -> user.isEnabled());
+    }
 }

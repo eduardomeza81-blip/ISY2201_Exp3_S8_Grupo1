@@ -9,5 +9,8 @@ class SeguridadcalidadApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
+	@Test
+	void testMain() {
+		SeguridadcalidadApplication.main(new String[]{});
+	}
 }

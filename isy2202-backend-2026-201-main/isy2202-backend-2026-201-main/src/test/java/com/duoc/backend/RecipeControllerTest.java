@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -165,5 +166,43 @@ public class RecipeControllerTest {
         );
 
         assertEquals(0, ((List<Recipe>) result).size());
+    }
+    @Test
+    void searchRecipes_byCuisineType_returnsFilteredRecipes() {
+        when(recipeRepository.findAll()).thenReturn(List.of(recipe));
+        when(recipeRepository.findByCuisineTypeContainingIgnoreCase("Chilena")).thenReturn(List.of(recipe));
+
+        Iterable<Recipe> result = recipeController.searchRecipes(null, "Chilena", null, null, null);
+
+        assertEquals(1, ((List<Recipe>) result).size());
+}
+
+    @Test
+    void searchRecipes_byCountryOfOrigin_returnsFilteredRecipes() {
+        when(recipeRepository.findAll()).thenReturn(List.of(recipe));
+        when(recipeRepository.findByCountryOfOriginContainingIgnoreCase("Chile")).thenReturn(List.of(recipe));
+
+        Iterable<Recipe> result = recipeController.searchRecipes(null, null, "Chile", null, null);
+
+        assertEquals(1, ((List<Recipe>) result).size());
+    }
+
+    @Test
+    void searchRecipes_byDifficulty_returnsFilteredRecipes() {
+        when(recipeRepository.findAll()).thenReturn(List.of(recipe));
+        when(recipeRepository.findByDifficultyContainingIgnoreCase("Media")).thenReturn(List.of(recipe));
+
+        Iterable<Recipe> result = recipeController.searchRecipes(null, null, null, "Media", null);
+
+        assertEquals(1, ((List<Recipe>) result).size());
+    }
+
+    @Test
+    void searchRecipes_withBlankFilters_returnsAll() {
+        when(recipeRepository.findAll()).thenReturn(List.of(recipe));
+
+        Iterable<Recipe> result = recipeController.searchRecipes("", " ", "", " ", Collections.emptyList());
+
+        assertEquals(1, ((List<Recipe>) result).size());
     }
 }
